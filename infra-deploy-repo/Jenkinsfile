@@ -1,0 +1,11 @@
+pipeline {
+  agent any
+  stages {
+    stage('Pull & Deploy') {
+      steps {
+        sh 'docker compose pull'
+        sh 'docker compose up -d --remove-orphans'
+      }
+    }
+  }
+}
