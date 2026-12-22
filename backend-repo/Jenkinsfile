@@ -2,22 +2,29 @@ pipeline {
   agent any
 
   environment {
-    DOCKERHUB_NAMESPACE = 'votre-user-dockerhub'
+    DOCKERHUB_NAMESPACE = 'halaelhmaidi'
     IMAGE_NAME          = "${DOCKERHUB_NAMESPACE}/backend"
-    SHORT_SHA           = "${env.GIT_COMMIT ? env.GIT_COMMIT.take(7) : 'local'}"
-    IMAGE_TAG           = "${env.BRANCH_NAME ?: 'main'}-${SHORT_SHA}"
   }
 
   stages {
     stage('Build & Test') {
       steps {
-        sh 'mvn -B clean verify'
+        dir('backend-repo') {
+          sh 'mvn -B clean verify'
+        }
       }
     }
 
     stage('Build Docker Image') {
       steps {
-        sh "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} ."
+        dir('backend-repo') {
+          script {
+            def branchTag = (env.BRANCH_NAME ?: 'main').replaceAll(/[^a-zA-Z0-9_.-]/, '-')
+            def shortSha = env.GIT_COMMIT ? env.GIT_COMMIT.take(7) : 'local'
+            env.IMAGE_TAG = "${branchTag}-${shortSha}"
+          }
+          sh "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} ."
+        }
       }
     }
 
@@ -31,7 +38,7 @@ pipeline {
           sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'
           sh "docker push ${IMAGE_NAME}:${IMAGE_TAG}"
           script {
-            if (env.BRANCH_NAME == 'main' || env.BRANCH_NAME == 'release') {
+            if (!env.BRANCH_NAME || env.BRANCH_NAME == 'main' || env.BRANCH_NAME == 'release') {
               sh "docker tag ${IMAGE_NAME}:${IMAGE_TAG} ${IMAGE_NAME}:latest"
               sh "docker push ${IMAGE_NAME}:latest"
             }

@@ -1,6 +1,6 @@
 services:
   frontend:
-    image: votre-user-dockerhub/frontend:latest
+    image: halaelhmaidi/frontend:latest
     container_name: frontend
     ports:
       - "8081:80"
@@ -8,7 +8,7 @@ services:
       - backend
 
   backend:
-    image: votre-user-dockerhub/backend:latest
+    image: halaelhmaidi/backend:latest
     container_name: backend
     ports:
       - "8080:8080"

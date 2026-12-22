@@ -3,8 +3,10 @@ pipeline {
   stages {
     stage('Pull & Deploy') {
       steps {
-        sh 'docker compose pull'
-        sh 'docker compose up -d --remove-orphans'
+        dir('infra-deploy-repo') {
+          sh 'docker compose pull'
+          sh 'docker compose up -d --remove-orphans'
+        }
       }
     }
   }
