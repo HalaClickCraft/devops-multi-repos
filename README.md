@@ -20,6 +20,6 @@ Le dépôt contient les trois parties du TP dans un seul repository GitHub:
 ## Accès après déploiement
 
 - Frontend: `http://localhost:8081`
-- Endpoint backend: `http://localhost:8080/api/health`
+- Endpoint backend: `http://localhost:8082/api/health`
 
 La configuration Docker Compose conserve les données PostgreSQL dans le volume `pgdata`.

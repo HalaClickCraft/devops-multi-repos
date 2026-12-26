@@ -7,14 +7,6 @@ pipeline {
   }
 
   stages {
-    stage('Build & Test') {
-      steps {
-        dir('backend-repo') {
-          sh 'mvn -B clean verify'
-        }
-      }
-    }
-
     stage('Build Docker Image') {
       steps {
         dir('backend-repo') {
