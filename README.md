@@ -65,10 +65,4 @@ Les deux dépôts d'images Docker sont publiés dans le namespace **`halaelhmaid
 | Backend | `halaelhmaidi/backend:latest` | `http://localhost:8082/api/health` |
 | Base de données | `postgres:15` | Port interne `5432` (volume `pgdata`) |
 
-## 5. Difficultés rencontrées et solutions
 
-1. **`mvn: not found` dans le conteneur Jenkins** : exécution de `mvn -B clean verify` directement dans le build multi-stage du `backend-repo/Dockerfile`.
-2. **Conflit de port `8080`** : Jenkins utilisant déjà `8080`, le backend a été exposé sur `8082:8080` dans `infra-deploy-repo/docker-compose.yml`.
-3. **Permissions `/var/run/docker.sock`** : `docker exec -u root jenkins chgrp docker /var/run/docker.sock`.
-4. **Authentification Docker Hub** : recréation propre du credential `dockerhub-creds` (sans espaces invisibles) avec un Personal Access Token Docker Hub valide.
-5. **JAR backend non exécutable** : ajout du goal `repackage` de `spring-boot-maven-plugin` dans `backend-repo/pom.xml`.
